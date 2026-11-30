@@ -399,7 +399,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
 <div id="bkDone" style="display:none" class="bkcard"><div style="text-align:center">
    <h2 style="margin-bottom:8px">Reservation received!</h2>
    <p id="bkRef" style="font-family:monospace;font-size:1.05rem;margin-bottom:14px"></p>
-   <p class="lead" style="margin-bottom:14px">Your request is ready to send. Tap below and our reception will reply on WhatsApp to confirm availability — or call <a href="tel:+256775193137">0775 193137</a>.</p>
+   <p class="lead" style="margin-bottom:14px">Your request is ready to send. Tap below and our reception will reply on WhatsApp to confirm availability — or call <a href="tel:+256775193137" target="_blank" rel="noopener">0775 193137</a>.</p>
    <a id="bkWa" class="btn" href="#">Confirm on WhatsApp</a>
    <p style="margin-top:12px"><button id="bkCopy" class="bkbtn ghost" type="button">Copy my request</button></p>
    <p id="bkCopyOk" class="bkfine" style="display:none">Copied. Paste it to us on WhatsApp on 0775 193137 or 0704 193137.</p>
@@ -419,11 +419,11 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
    </div>
    <div>
     <h3>Reservations</h3>
-    <a href="tel:+256778472498">+256778472498</a><br>
-    <a href="tel:+256775193137">+256 775 193137</a><br>
-    <a href="tel:+256704193137">+256 704 193137</a><br>
-    <a href="https://wa.me/256775193137">WhatsApp 0775 193137</a><br>
-    <a href="https://wa.me/256704193137">WhatsApp 0704 193137</a><br>
+    <a href="tel:+256778472498" target="_blank" rel="noopener">+256778472498</a><br>
+    <a href="tel:+256775193137" target="_blank" rel="noopener">+256 775 193137</a><br>
+    <a href="tel:+256704193137" target="_blank" rel="noopener">+256 704 193137</a><br>
+    <a href="https://wa.me/256775193137" target="_blank" rel="noopener">WhatsApp 0775 193137</a><br>
+    <a href="https://wa.me/256704193137" target="_blank" rel="noopener">WhatsApp 0704 193137</a><br>
     Front desk 24/7
    </div>
    <div>
@@ -442,7 +442,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
     <a href="grounds">The Grounds</a>
    </div>
   </div>
-  <div class="fl">© 2026 Relie Motel, Fort Portal · <a href="https://wa.me/256775193137">Book direct on WhatsApp</a></div>
+  <div class="fl">© 2026 Relie Motel, Fort Portal · <a href="https://wa.me/256775193137" target="_blank" rel="noopener">Book direct on WhatsApp</a></div>
  </div>
 </footer>
 <script>
@@ -477,6 +477,18 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
  if(gSel){ gSel.addEventListener('change',groupNote); groupNote(); }
  // preselect room from ?room= param
  var rm=/[?&]room=(standard-double|standard-twin|deluxe)/.exec(location.search);
+ // prefill from the homepage booking bar (?in=&out=&guests=&room=)
+ (function(){
+  var p=new URLSearchParams(location.search);
+  var ci=p.get('in'), co=p.get('out'), g=p.get('guests'), r=p.get('room');
+  function d(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')}
+  if(d(ci)){ inD.value=ci; if(!d(co)){var t=new Date(ci);t.setDate(t.getDate()+1);outD.value=t.toISOString().slice(0,10)} }
+  if(d(co)) outD.value=co;
+  if(g){var gs=document.getElementById('bkGuests'); if(gs){for(var i=0;i<gs.options.length;i++){if(gs.options[i].value===g||gs.options[i].text.indexOf(g)===0){gs.selectedIndex=i;break}}} }
+  if(r){var pick=document.querySelector('input[name="bkroompick"][value="'+r+'"]'); if(pick){pick.checked=true; roomS.value=r}}
+  calc();
+  if(window.dcp) window.dcp.track('booking_start',{check_in:inD.value||'',check_out:outD.value||'',guests:g||'',room:r||''});
+ })();
  if(rm){roomS.selectedIndex={'standard-double':0,'standard-twin':1,'deluxe':2}[rm[1]]}
  calc();
  document.addEventListener('relie:currency',calc);document.addEventListener('relie:lang',calc);
@@ -484,6 +496,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
  // ---- 3-step wizard ----
  var steps=document.querySelectorAll('.bkstep'), tabs=document.querySelectorAll('#bkSteps span');
  function goStep(n){
+  if(window.dcp) window.dcp.track('booking_step',{step:+n, room:roomS.value, nights:nights()});
   steps.forEach(function(s){s.classList.toggle('on', s.dataset.step===String(n))});
   tabs.forEach(function(t){t.classList.toggle('on', +t.dataset.s<=n)});
   var card=document.getElementById('bkform');
@@ -563,7 +576,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
 <script src="assets/js/pixel.js" data-site="relie-motel" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVtbGRianFlZ2Z0cm5neHlwZWNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMjQzNTIsImV4cCI6MjA5MzkwMDM1Mn0.cofNEj5g3n9ls2HTXFXQG1_IXPUdLINDtYr820u2MtM" defer></script>
 <nav class="cta-bar" aria-label="Quick actions">
  <a class="b1" href="/book">Book a room</a>
- <a class="b2" href="https://wa.me/256775193137?text=Hello%20Relie%20Motel%2C%20I%27d%20like%20to%20book%20a%20room">WhatsApp us</a>
+ <a class="b2" href="https://wa.me/256775193137?text=Hello%20Relie%20Motel%2C%20I%27d%20like%20to%20book%20a%20room" target="_blank" rel="noopener">WhatsApp us</a>
 </nav>
 </body>
 </html>

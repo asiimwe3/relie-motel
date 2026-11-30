@@ -12,14 +12,18 @@
   b.addEventListener('click',function(){clearInterval(timer);show(this.dataset.d==='1'?i+1:i-1);timer=setInterval(next,6000)});
  });
 })();
-// booking mask -> WhatsApp
+// booking bar -> booking engine (pre-filled), WhatsApp kept as a fallback
 (function(){
  var b=document.getElementById('bookBtn');if(!b)return;
  b.addEventListener('click',function(){
-  var ci=document.getElementById('ci').value||'flexible dates';
-  var co=document.getElementById('co').value||'flexible dates';
-  var g=document.getElementById('gs').value;
-  var msg="Hello Relie Motel! I'd like to book: Check-in "+ci+", Check-out "+co+", "+g+". Please confirm availability and best rate.";
-  window.open("https://wa.me/256775193137?text="+encodeURIComponent(msg),'_blank');
+  var ci=document.getElementById('ci').value;
+  var co=document.getElementById('co').value;
+  var g=document.getElementById('gs').value.replace(/[^0-9+]/g,'');
+  var q=[];
+  if(ci)q.push('in='+ci);
+  if(co)q.push('out='+co);
+  if(g)q.push('guests='+encodeURIComponent(g));
+  if(window.dcp)window.dcp.track('booking_intent',{source:'hero_bar',check_in:ci||'',check_out:co||''});
+  location.href='/book'+(q.length?'?'+q.join('&'):'');
  });
 })();
