@@ -488,7 +488,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
   if(g){var gs=document.getElementById('bkGuests'); if(gs){for(var i=0;i<gs.options.length;i++){if(gs.options[i].value===g||gs.options[i].text.indexOf(g)===0){gs.selectedIndex=i;break}}} }
   if(r){var pick=document.querySelector('input[name="bkroompick"][value="'+r+'"]'); if(pick){pick.checked=true; roomS.value=r}}
   calc();
-  if(window.dcp) window.dcp.track('booking_start',{check_in:inD.value||'',check_out:outD.value||'',guests:g||'',room:r||''});
+  (function tr(tries){ if(window.dcp){ window.dcp.track('booking_start',{check_in:inD.value||'',check_out:outD.value||'',guests:g||'',room:r||''}); } else if((tries||0)<25){ setTimeout(function(){tr((tries||0)+1)},200); } })(0);
  })();
  if(rm){roomS.selectedIndex={'standard-double':0,'standard-twin':1,'deluxe':2}[rm[1]]}
  calc();
