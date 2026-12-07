@@ -311,6 +311,15 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
 .bkgtrust li b{color:#123E45}
 @media(max-width:520px){.bkroom{grid-template-columns:84px 1fr}.bkroom img{width:84px;height:68px}}
 </style>
+<style>
+/* booking: one screen instead of a 3-step wizard */
+#bkSteps{display:none!important}
+.bkstep{display:block!important}
+.bkstep+.bkstep{margin-top:26px;padding-top:24px;border-top:1px solid rgba(0,0,0,.10)}
+.bkstep>h4{margin:0 0 14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a58;font-weight:700}
+.bkcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.bkcta .bkbtn{flex:1;min-width:160px}
+</style>
 </head>
 <body>
 <h1 class="sronly">Book a Room at Relie Motel Fort Portal — Direct Online Booking</h1>
@@ -344,6 +353,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
  </div>
 
  <div class="bkstep on" data-step="1">
+  <h4>1 · Your stay</h4>
   <div class="bkgrp three">
    <label class="bkf" for="bkIn"><span>Check-in</span><input id="bkIn" type="date" required></label>
    <label class="bkf" for="bkOut"><span>Check-out</span><input id="bkOut" type="date" required></label>
@@ -356,6 +366,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
  </div>
 
  <div class="bkstep" data-step="2">
+  <h4>2 · Your room</h4>
   <div class="bkrooms" id="bkRooms">
    <label class="bkroom"><input type="radio" name="bkroompick" value="Standard Double" checked>
     <img src="assets/images/relie-room-double.webp" alt="Standard Double Room at Relie Motel" width="700" height="459" loading="lazy">
@@ -379,6 +390,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
  </div>
 
  <div class="bkstep" data-step="3">
+  <h4>3 · Your details</h4>
   <div class="bkgrp">
    <label class="bkf" for="bkName"><span>Full name</span><input id="bkName" type="text" placeholder="e.g. John Mugisha" autocomplete="name" required></label>
    <label class="bkf" for="bkEmail"><span>Email <i>(optional)</i></span><input id="bkEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
@@ -390,8 +402,8 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
   <ul class="bkperks"><li>Breakfast included</li><li>No prepayment — pay at the hotel</li><li>Free cancellation up to 24h before arrival</li><li>Cash, MTN MoMo or Airtel Money</li></ul>
   <p id="bkErr" class="bkerr" style="display:none"></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button class="bkbtn ghost" type="button" data-next="2">Back</button>
    <button id="bkGo" class="bkbtn" type="button" style="flex:1">Reserve now</button>
+   <button id="bkWaNow" class="bkbtn ghost" type="button" style="flex:1">Book on WhatsApp instead</button>
   </div>
   <p class="bkfine">Your request goes straight to our reception on WhatsApp. A person replies to confirm availability — nothing is charged online.</p>
  </div>
@@ -524,6 +536,18 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
   if(rp){ rp.checked=true; roomS.value=pick; roomS.dispatchEvent(new Event('change')); }
  }
 
+ var waNow=document.getElementById('bkWaNow');
+ if(waNow){
+  waNow.addEventListener('click',function(){
+   var n=nights()||1, g=document.getElementById('bkGuests').value;
+   var nm=document.getElementById('bkName').value.trim()||'Guest';
+   var msg='Booking request at Relie Motel\nName: '+nm+'\nRoom: '+roomS.value+'\nCheck-in: '+inD.value+'\nCheck-out: '+outD.value+' ('+n+' night'+(n>1?'s':'')+')\nGuests: '+g+'\nPlease confirm availability and the best rate.';
+   var wa='https://wa.me/256775193137?text='+encodeURIComponent(msg);
+   (function tr(t){ if(window.dcp){ window.dcp.track('whatsapp_click',{source:'book_one_tap',room:roomS.value,nights:n,value_ugx:n*(+roomS.selectedOptions[0].getAttribute('data-price'))}); } else if((t||0)<20){ setTimeout(function(){tr((t||0)+1)},200); } })(0);
+   window.open(wa,'_blank');
+  });
+ }
+
  go.addEventListener('click',function(){
   var err=document.getElementById('bkErr');
   var name=document.getElementById('bkName').value.trim(),
@@ -550,6 +574,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
   document.getElementById('bkRef').textContent='Reference: RM-'+ref;
   document.getElementById('bkWa').href=wa;
      try{document.dispatchEvent(new CustomEvent('booking_completed',{detail:{room:payload.room_type,nights:payload.nights,value_ugx:payload.total_ugx,currency:'UGX'}}))}catch(e){}
+  if(window.dcp)window.dcp.track('whatsapp_click',{source:'booking_submit',room:payload.room_type,nights:payload.nights,value_ugx:payload.total_ugx});
   var opened=window.open(wa,'_blank');
   // A popup blocker must not lose the booking: if the new tab never opened,
   // take this tab to WhatsApp instead.
