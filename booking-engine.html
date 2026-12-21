@@ -6,6 +6,7 @@
 <title>Relie Motel — Booking Engine &amp; Front Desk</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#123E45">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
     --em:#123E45; --dark:#0B2A2F; --gold:#C09349; --cream:#F3EDE1;
@@ -488,6 +489,11 @@
   renderAll();
   renderRooms();
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
 </script>
 </body>
 </html>
