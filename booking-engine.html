@@ -360,7 +360,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     </div>
   </div>
 </div>
-<script src="assets/js/booking-engine.js"></script>
+<script src="assets/js/booking-engine.js?v=3"></script>
 <script>
 (function(){
   var E = RelieBooking.Engine({ sync: true });
@@ -816,9 +816,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   $('modal').addEventListener('click', function(e){ if (e.target === $('modal')) $('modal').classList.remove('on'); });
 
   buildNav();
+  window.addEventListener('hashchange', function(){ var h = location.hash.replace('#',''); if (TITLES[h]) go(h); });
   $('repFrom').value = E.addDays(E.today(), -6);
   $('repTo').value = E.today();
-  go('dashboard');
+  go(TITLES[location.hash.replace('#','')] ? location.hash.replace('#','') : 'dashboard');
 })();
 </script>
 </body>
