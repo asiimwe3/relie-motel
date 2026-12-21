@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relie Motel — Booking Engine &amp; Front Desk</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123E45">
+<style>
+  :root{
+    --em:#123E45; --dark:#0B2A2F; --gold:#C09349; --cream:#F3EDE1;
+    --ink:#12211f; --muted:#5d6f6c; --line:#dde5e2; --bg:#f6f7f5;
+    --ok:#1f7a4d; --warn:#a8651a; --bad:#a33a2c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--em)}
+  .bar{background:var(--dark);color:#eaf2ec;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .bar b{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600}
+  header.top .brand span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  nav.tabs{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.tabs button{background:none;border:1px solid transparent;border-radius:4px;padding:8px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+  nav.tabs button[aria-selected="true"]{background:var(--em);color:#fff;border-color:var(--em)}
+  nav.tabs button:hover{border-color:var(--line)}
+  main{padding:20px 18px 60px;max-width:1180px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px;font-weight:600}
+  h2{font-size:16px;margin:0 0 12px;font-weight:600}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px}
+  .kpi b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .kpi span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(18,62,69,.18);border-color:var(--em)}
+  .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:12px}
+  button.primary{background:var(--em);color:#fff;border:1px solid var(--em);border-radius:4px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  button.primary:hover{background:var(--dark)}
+  button.ghost{background:#fff;color:var(--em);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  button.ghost:hover{border-color:var(--em)}
+  button.tiny{padding:5px 9px;font-size:12px;border-radius:3px}
+  button.danger{color:var(--bad);border-color:#e6c9c4}
+  .note{font-size:12px;color:var(--muted)}
+  .err{color:var(--bad);font-size:13px;margin:8px 0 0;min-height:18px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:9px 6px;border-bottom:1px solid #eef2f0;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .pill.confirmed{background:#eaf2ec;color:var(--ok)}
+  .pill.checkedin{background:#e8efff;color:#25459c}
+  .pill.checkedout{background:#eef0ef;color:var(--muted)}
+  .pill.cancelled{background:#fbeceb;color:var(--bad)}
+  .quote{background:var(--cream);border:1px solid #e6dcc6;border-radius:5px;padding:12px 14px;font-size:14px;margin:4px 0 14px}
+  .quote b{font-size:18px}
+  .avail{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .avail div{border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:13px}
+  .avail b{display:block;font-size:17px}
+  .board{overflow-x:auto}
+  .board table{min-width:640px}
+  .board td.cell{text-align:center;font-variant-numeric:tabular-nums}
+  .board td.sold{background:#fbeceb;color:var(--bad)}
+  .board td.mid{background:#fdf6e7;color:var(--warn)}
+  .board td.free{background:#eef7f1;color:var(--ok)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .slip{font-family:Georgia,serif}
+  @media print{
+    .bar,header.top,nav.tabs,.toolbar,button{display:none!important}
+    body{background:#fff}
+    .card{border:0;padding:0}
+  }
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>Relie Motel</b>
+  <span>Front desk &amp; booking engine</span>
+  <span style="margin-left:auto" id="clock"></span>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img src="assets/images/logo.png" alt="" width="34" height="34" style="border-radius:50%">
+    <div>Relie Motel<span>Malibo Road, Fort Portal</span></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="desk">Desk</button>
+    <button role="tab" aria-selected="false" data-tab="new">New booking</button>
+    <button role="tab" aria-selected="false" data-tab="avail">Availability</button>
+    <button role="tab" aria-selected="false" data-tab="all">All bookings</button>
+    <button role="tab" aria-selected="false" data-tab="settings">Rooms</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- DESK -->
+  <section id="tab-desk">
+    <h1>Today at the desk</h1>
+    <p class="sub" id="deskDate"></p>
+    <div class="kpis">
+      <div class="kpi"><span>Occupancy</span><b id="kOcc">0%</b></div>
+      <div class="kpi"><span>Arrivals</span><b id="kArr">0</b></div>
+      <div class="kpi"><span>Departures</span><b id="kDep">0</b></div>
+      <div class="kpi"><span>In house</span><b id="kIn">0</b></div>
+      <div class="kpi"><span>Next 7 days</span><b id="kRev">UGX 0</b></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Arriving today</h2>
+        <div id="arrList"></div>
+      </div>
+      <div class="card">
+        <h2>Leaving today</h2>
+        <div id="depList"></div>
+      </div>
+    </div>
+
+    <div class="card board">
+      <h2>Next 14 nights</h2>
+      <p class="note" style="margin:-6px 0 12px">Rooms sold per night by type. Green is free, amber is nearly full, red is sold out.</p>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <!-- NEW BOOKING -->
+  <section id="tab-new" class="hidden">
+    <h1>New booking</h1>
+    <p class="sub">Availability is checked against every booking already on the desk. No payment is taken here.</p>
+    <div class="card">
+      <form id="formNew" autocomplete="off">
+        <div class="row">
+          <div><label for="fName">Guest name</label><input id="fName" required placeholder="Full name"></div>
+          <div><label for="fPhone">Phone</label><input id="fPhone" required placeholder="07xx xxx xxx" inputmode="tel"></div>
+          <div><label for="fEmail">Email (optional)</label><input id="fEmail" type="email" placeholder="name@email.com"></div>
+        </div>
+        <div class="row">
+          <div><label for="fIn">Check-in</label><input id="fIn" type="date" required></div>
+          <div><label for="fOut">Check-out</label><input id="fOut" type="date" required></div>
+          <div><label for="fType">Room type</label><select id="fType"></select></div>
+          <div><label for="fGuests">Guests</label>
+            <select id="fGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="fRoom">Room number (optional)</label><input id="fRoom" placeholder="e.g. 12"></div>
+          <div style="grid-column:span 2"><label for="fNotes">Notes</label><input id="fNotes" placeholder="Late arrival, breakfast, airport pickup…"></div>
+        </div>
+
+        <div class="quote" id="quoteBox">Pick dates to see availability and the price.</div>
+        <div class="avail" id="availBox"></div>
+        <p class="err" id="newErr"></p>
+        <button class="primary" type="submit">Confirm reservation</button>
+        <button class="ghost" type="button" id="btnWa">Send to guest on WhatsApp</button>
+      </form>
+    </div>
+
+    <div class="card hidden" id="doneCard">
+      <h2>Reservation confirmed</h2>
+      <div class="slip" id="slipBody"></div>
+      <div class="toolbar" style="margin-top:14px">
+        <button class="ghost" onclick="window.print()">Print slip</button>
+        <button class="ghost" id="btnAnother">Another booking</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <section id="tab-avail" class="hidden">
+    <h1>Availability</h1>
+    <p class="sub">Check any date range before quoting a guest.</p>
+    <div class="card">
+      <div class="row">
+        <div><label for="aIn">From</label><input id="aIn" type="date"></div>
+        <div><label for="aOut">To</label><input id="aOut" type="date"></div>
+      </div>
+      <div class="avail" id="availOut"></div>
+    </div>
+    <div class="card board">
+      <h2>30 nights from the start date</h2>
+      <div id="board30"></div>
+    </div>
+  </section>
+
+  <!-- ALL BOOKINGS -->
+  <section id="tab-all" class="hidden">
+    <h1>All bookings</h1>
+    <p class="sub">Everything on this device. Export before switching phones or browsers.</p>
+    <div class="card">
+      <div class="toolbar">
+        <input id="q" placeholder="Search name, phone or reference" style="max-width:320px">
+        <button class="ghost" id="btnCsv">Export CSV</button>
+        <button class="ghost" id="btnJson">Export JSON</button>
+        <button class="ghost" id="btnImport">Import JSON</button>
+        <input type="file" id="fileImport" accept="application/json" class="hidden">
+      </div>
+      <div style="overflow-x:auto"><table id="allTable">
+        <thead><tr><th>Ref</th><th>Guest</th><th>Room</th><th>Stay</th><th>Nights</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="tab-settings" class="hidden">
+    <h1>Rooms and rates</h1>
+    <p class="sub">Change the number of rooms or the nightly rate. Rates are in UGX.</p>
+    <div class="card">
+      <table id="roomTable">
+        <thead><tr><th>Type</th><th>Name</th><th>Rooms</th><th>Rate / night</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="toolbar" style="margin-top:14px">
+        <button class="ghost" id="btnAddType">Add room type</button>
+        <button class="primary" id="btnSaveRooms">Save</button>
+      </div>
+      <p class="note">Total capacity: <b id="capOut">26</b> rooms.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/booking-engine.js"></script>
+<script>
+(function () {
+  var E = RelieBooking.Engine({ sync: true });
+  var fmt = function (n) { return 'UGX ' + Number(n || 0).toLocaleString('en-UG'); };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+  var dmy = function (d) {
+    if (!d) return '';
+    var p = d.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  };
+
+  /* tabs */
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      b.setAttribute('aria-selected', 'true');
+      ['desk', 'new', 'avail', 'all', 'settings'].forEach(function (t) {
+        $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab);
+      });
+      if (b.dataset.tab === 'desk') renderDesk();
+      if (b.dataset.tab === 'all') renderAll();
+      if (b.dataset.tab === 'avail') renderAvail();
+    });
+  });
+
+  function fillTypes(select) {
+    select.innerHTML = E.rooms().map(function (r) {
+      return '<option value="' + r.code + '">' + esc(r.name) + ' — ' + fmt(r.rate) + '</option>';
+    }).join('');
+  }
+
+  /* ---------- desk ---------- */
+  function renderDesk() {
+    var t = E.today();
+    $('deskDate').textContent = new Date().toDateString();
+    $('kOcc').textContent = E.occupancy(t) + '%';
+    $('kArr').textContent = E.arrivals(t).length;
+    $('kDep').textContent = E.departures(t).length;
+    $('kIn').textContent = E.inHouse(t).length;
+    $('kRev').textContent = fmt(E.revenue(t, E.addDays(t, 7)));
+
+    $('arrList').innerHTML = E.arrivals(t).length ? '<table><tbody>' + E.arrivals(t).map(function (b) {
+      return '<tr><td><b>' + esc(b.guestName) + '</b><br><span class="note">' + esc(b.roomName) + ' · ' + b.nights + ' night' + (b.nights > 1 ? 's' : '') + '</span></td>' +
+        '<td>' + esc(b.guestPhone) + '</td><td>' + esc(b.ref) + '</td>' +
+        '<td style="text-align:right"><button class="ghost tiny" data-act="in" data-ref="' + b.ref + '">Check in</button></td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="note">No arrivals booked for today.</p>';
+
+    $('depList').innerHTML = E.departures(t).length ? '<table><tbody>' + E.departures(t).map(function (b) {
+      return '<tr><td><b>' + esc(b.guestName) + '</b><br><span class="note">' + esc(b.roomName) + '</span></td>' +
+        '<td>' + esc(b.ref) + '</td>' +
+        '<td style="text-align:right"><button class="ghost tiny" data-act="out" data-ref="' + b.ref + '">Check out</button></td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="note">Nobody is checking out today.</p>';
+
+    renderBoard('board', t, 14);
+  }
+
+  function renderBoard(target, from, days) {
+    var rows = E.board(from, days);
+    var rooms = E.rooms();
+    var head = '<tr><th>Night</th>' + rooms.map(function (r) { return '<th>' + esc(r.code) + '</th>'; }).join('') + '<th>Sold</th></tr>';
+    var body = rows.map(function (row) {
+      var cells = rooms.map(function (r) {
+        var c = row.rooms[r.code];
+        var cls = c.free === 0 ? 'sold' : (c.free <= 2 ? 'mid' : 'free');
+        return '<td class="cell ' + cls + '">' + c.free + '/' + c.count + '</td>';
+      }).join('');
+      return '<tr><td>' + dmy(row.date) + '</td>' + cells + '<td class="cell">' + row.sold + '/' + row.capacity + '</td></tr>';
+    }).join('');
+    $(target).innerHTML = '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+  }
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-act]');
+    if (!b) return;
+    var ref = b.dataset.ref;
+    if (b.dataset.act === 'in') E.checkIn(ref);
+    if (b.dataset.act === 'out') E.checkOut(ref);
+    if (b.dataset.act === 'cancel') { if (confirm('Cancel ' + ref + '?')) E.cancel(ref); }
+    renderDesk(); renderAll();
+  });
+
+  /* ---------- new booking ---------- */
+  function setDefaultDates() {
+    var t = E.today();
+    if (!$('fIn').value) $('fIn').value = t;
+    if (!$('fOut').value) $('fOut').value = E.addDays(t, 1);
+    if (!$('aIn').value) $('aIn').value = t;
+    if (!$('aOut').value) $('aOut').value = E.addDays(t, 1);
+  }
+
+  function refreshQuote() {
+    var from = $('fIn').value, to = $('fOut').value, code = $('fType').value;
+    var box = $('quoteBox'), avail = $('availBox');
+    if (!from || !to || !code) { box.textContent = 'Pick dates to see availability and the price.'; avail.innerHTML = ''; return; }
+    var q = E.quote(code, from, to);
+    if (!q) { box.textContent = 'Check-out must be after check-in.'; avail.innerHTML = ''; return; }
+    var free = E.available(code, from, to);
+    box.innerHTML = '<b>' + fmt(q.totalUgx) + '</b> · ' + q.nights + ' night' + (q.nights > 1 ? 's' : '') +
+      ' × ' + fmt(q.rate) + ' · ' + esc(q.roomName) + ' · <b style="font-size:14px">' + free + ' room' + (free === 1 ? '' : 's') + ' free</b>';
+    avail.innerHTML = E.rooms().map(function (r) {
+      var f = E.available(r.code, from, to);
+      return '<div><b>' + f + ' free</b>' + esc(r.name) + '<br><span class="note">' + fmt(r.rate) + ' / night</span></div>';
+    }).join('');
+  }
+
+  ['fIn', 'fOut', 'fType'].forEach(function (id) {
+    $(id).addEventListener('change', refreshQuote);
+    $(id).addEventListener('input', refreshQuote);
+  });
+
+  $('formNew').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var res = E.create({
+      guestName: $('fName').value, guestPhone: $('fPhone').value, guestEmail: $('fEmail').value,
+      roomType: $('fType').value, checkIn: $('fIn').value, checkOut: $('fOut').value,
+      guests: $('fGuests').value, roomNo: $('fRoom').value, notes: $('fNotes').value
+    }, { source: 'pos' });
+    if (!res.ok) { $('newErr').textContent = res.errors.join(' '); return; }
+    $('newErr').textContent = '';
+    showSlip(res.booking);
+  });
+
+  function showSlip(b) {
+    $('formNew').classList.add('hidden');
+    $('doneCard').classList.remove('hidden');
+    $('slipBody').innerHTML =
+      '<h2 style="font-family:Georgia,serif;margin:0 0 6px">Relie Motel</h2>' +
+      '<p style="margin:0 0 14px;color:#5d6f6c;font-size:13px">Malibo Road, Bazaar, Fort Portal · +256 778 472 498</p>' +
+      '<table style="font-size:14px"><tbody>' +
+      '<tr><td>Reference</td><td><b>' + esc(b.ref) + '</b></td></tr>' +
+      '<tr><td>Guest</td><td>' + esc(b.guestName) + ' · ' + esc(b.guestPhone) + '</td></tr>' +
+      '<tr><td>Room</td><td>' + esc(b.roomName) + (b.roomNo ? ' · room ' + esc(b.roomNo) : '') + '</td></tr>' +
+      '<tr><td>Check-in</td><td>' + dmy(b.checkIn) + ' (from 14:00)</td></tr>' +
+      '<tr><td>Check-out</td><td>' + dmy(b.checkOut) + ' (by 10:00)</td></tr>' +
+      '<tr><td>Nights</td><td>' + b.nights + '</td></tr>' +
+      '<tr><td>Guests</td><td>' + b.guests + '</td></tr>' +
+      '<tr><td>Total</td><td><b>' + fmt(b.totalUgx) + '</b> payable at the desk</td></tr>' +
+      (b.notes ? '<tr><td>Notes</td><td>' + esc(b.notes) + '</td></tr>' : '') +
+      '</tbody></table>';
+    $('btnWa').dataset.ref = b.ref;
+  }
+
+  $('btnAnother').addEventListener('click', function () {
+    $('formNew').reset();
+    $('doneCard').classList.add('hidden');
+    $('formNew').classList.remove('hidden');
+    fillTypes($('fType'));
+    setDefaultDates();
+    refreshQuote();
+  });
+
+  $('btnWa').addEventListener('click', function () {
+    var ref = this.dataset.ref; if (!ref) return;
+    var b = E.get(ref); if (!b) return;
+    var msg = 'Relie Motel — booking confirmed\n\n' + b.ref + '\n' + b.guestName + '\n' +
+      b.roomName + '\nCheck-in: ' + b.checkIn + ' (from 14:00)\nCheck-out: ' + b.checkOut + ' (by 10:00)\n' +
+      b.nights + ' night' + (b.nights > 1 ? 's' : '') + ' · ' + b.guests + ' guest' + (b.guests > 1 ? 's' : '') + '\n' +
+      'Total: UGX ' + Number(b.totalUgx).toLocaleString('en-UG') + ' payable at the desk\n\n' +
+      'Malibo Road, Bazaar, Fort Portal · +256 778 472 498';
+    window.open('https://wa.me/' + String(b.guestPhone).replace(/\D/g, '').replace(/^0/, '256') + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  /* ---------- availability tab ---------- */
+  function renderAvail() {
+    var from = $('aIn').value, to = $('aOut').value;
+    if (!from || !to) return;
+    $('availOut').innerHTML = E.rooms().map(function (r) {
+      var f = E.available(r.code, from, to);
+      var q = E.quote(r.code, from, to);
+      return '<div><b>' + f + ' free</b>' + esc(r.name) + '<br><span class="note">' +
+        (q ? q.nights + ' nights · ' + fmt(q.totalUgx) : 'check dates') + '</span></div>';
+    }).join('');
+    renderBoard('board30', from, 30);
+  }
+  ['aIn', 'aOut'].forEach(function (id) { $(id).addEventListener('change', renderAvail); });
+
+  /* ---------- all bookings ---------- */
+  function renderAll() {
+    var list = E.search($('q').value);
+    var tb = $('allTable').querySelector('tbody');
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="note">No bookings yet.</td></tr>'; return; }
+    tb.innerHTML = list.map(function (b) {
+      var acts = '<button class="ghost tiny" data-act="cancel" data-ref="' + b.ref + '">Cancel</button>';
+      if (b.status === 'confirmed') acts = '<button class="ghost tiny" data-act="in" data-ref="' + b.ref + '">Check in</button> ' + acts;
+      if (b.status === 'checkedin') acts = '<button class="ghost tiny" data-act="out" data-ref="' + b.ref + '">Check out</button>';
+      return '<tr><td><b>' + esc(b.ref) + '</b></td><td>' + esc(b.guestName) + '<br><span class="note">' + esc(b.guestPhone) + '</span></td>' +
+        '<td>' + esc(b.roomName) + '</td><td>' + dmy(b.checkIn) + ' → ' + dmy(b.checkOut) + '</td>' +
+        '<td>' + b.nights + '</td><td>' + fmt(b.totalUgx) + '</td>' +
+        '<td><span class="pill ' + b.status + '">' + b.status + '</span></td><td style="text-align:right">' + acts + '</td></tr>';
+    }).join('');
+  }
+  $('q').addEventListener('input', renderAll);
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  $('btnCsv').addEventListener('click', function () { download('relie-bookings-' + E.today() + '.csv', E.exportCsv(), 'text/csv'); });
+  $('btnJson').addEventListener('click', function () { download('relie-bookings-' + E.today() + '.json', E.exportJson(), 'application/json'); });
+  $('btnImport').addEventListener('click', function () { $('fileImport').click(); });
+  $('fileImport').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var n = E.importJson(r.result); alert('Imported ' + n + ' bookings.'); renderAll(); renderDesk(); }
+      catch (e) { alert('Could not read that file: ' + e.message); }
+    };
+    r.readAsText(f);
+  });
+
+  /* ---------- rooms ---------- */
+  function renderRooms() {
+    var tb = $('roomTable').querySelector('tbody');
+    tb.innerHTML = E.rooms().map(function (r, i) {
+      return '<tr data-i="' + i + '"><td><input value="' + esc(r.code) + '" data-k="code" style="max-width:70px"></td>' +
+        '<td><input value="' + esc(r.name) + '" data-k="name"></td>' +
+        '<td><input type="number" min="0" value="' + r.count + '" data-k="count" style="max-width:90px"></td>' +
+        '<td><input type="number" min="0" step="1000" value="' + r.rate + '" data-k="rate" style="max-width:130px"></td>' +
+        '<td><button class="ghost tiny danger" data-del="' + i + '">Remove</button></td></tr>';
+    }).join('');
+    $('capOut').textContent = E.capacity();
+  }
+  $('roomTable').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-del]'); if (!b) return;
+    var list = E.rooms(); list.splice(+b.dataset.del, 1); E.setRooms(list); renderRooms(); fillTypes($('fType'));
+  });
+  $('btnAddType').addEventListener('click', function () {
+    var list = E.rooms(); list.push({ code: 'NEW' + (list.length + 1), name: 'New room type', rate: 70000, count: 1 });
+    E.setRooms(list); renderRooms();
+  });
+  $('btnSaveRooms').addEventListener('click', function () {
+    var list = E.rooms();
+    $('roomTable').querySelectorAll('tbody tr').forEach(function (tr) {
+      var i = +tr.dataset.i;
+      tr.querySelectorAll('input').forEach(function (inp) {
+        var k = inp.dataset.k;
+        list[i][k] = k === 'count' || k === 'rate' ? Number(inp.value) || 0 : inp.value;
+      });
+    });
+    E.setRooms(list); fillTypes($('fType')); renderRooms(); refreshQuote();
+    alert('Saved. Capacity is now ' + E.capacity() + ' rooms.');
+  });
+
+  /* clock */
+  function tick() { $('clock').textContent = new Date().toLocaleString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  setInterval(tick, 30000); tick();
+
+  /* boot */
+  fillTypes($('fType'));
+  setDefaultDates();
+  refreshQuote();
+  renderDesk();
+  renderAll();
+  renderRooms();
+})();
+</script>
+</body>
+</html>

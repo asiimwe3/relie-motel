@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relie Motel | Fort Portal, Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{
+  --gold:#C09349; --em:#123E45; --dark:#0B2A2F; --cream:#F3EDE1;
+  --ink:#14211f; --muted:#5d6b68; --line:#e3e0d8; --white:#fff;
+  --serif:Georgia,"Times New Roman",serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.utility{background:var(--dark);color:#dfe7e5;font-size:12.5px;letter-spacing:.02em}
+.utility .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:20px}
+.utility a{color:#fff}
+.utility .right{display:flex;gap:22px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:34px;height:78px}
+.brand img{height:44px;width:auto}
+nav.main{display:flex;gap:26px;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#2b3a37;margin-left:8px}
+nav.main a{padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--gold)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.tel{font-size:13.5px;color:#2b3a37;display:flex;align-items:center;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:14px 22px;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn-gold{background:var(--gold);color:#221a08}
+.btn-gold:hover{background:#a97f3c;color:#fff}
+.btn-ghost{border-color:#c9cfcb;color:#22312e;background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,24,.30) 0%,rgba(6,22,24,.15) 35%,rgba(6,22,24,.78) 100%)}
+.hero .inner{position:relative;width:100%;padding-bottom:44px}
+.eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#e9d9b6;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4.6vw,4rem);line-height:1.06;margin:0 0 18px;max-width:19ch;letter-spacing:-.01em}
+.hero p.lede{font-size:16.5px;line-height:1.6;max-width:52ch;color:#e7eeec;margin:0 0 30px}
+.booking{background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(6,22,24,.22);border:1px solid var(--line)}
+.booking form{display:grid;grid-template-columns:1.1fr 1.1fr .9fr .9fr auto;gap:0}
+.field{padding:18px 20px;border-right:1px solid var(--line)}
+.field:last-of-type{border-right:0}
+.field label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{border:0;outline:0;font-size:14.5px;font-family:var(--sans);color:var(--ink);width:100%;background:transparent;padding:0}
+.booking .go{padding:0}
+.booking .go button{height:100%;width:100%;border:0;background:var(--em);color:#fff;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:0 30px;cursor:pointer}
+.booking .go button:hover{background:var(--gold);color:#221a08}
+.trust{border-bottom:1px solid var(--line);background:var(--cream)}
+.trust .wrap{display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 28px;font-size:13.5px;color:#3a4744}
+.trust b{color:var(--em)}
+.stars{color:var(--gold);letter-spacing:2px}
+section{padding:88px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:44px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.6rem);margin:0;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:15px;line-height:1.6;max-width:46ch;margin:0}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.room{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.room .ph{aspect-ratio:4/3;overflow:hidden}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.room:hover .ph img{transform:scale(1.04)}
+.room .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.room h3{font-family:var(--serif);font-weight:400;font-size:1.32rem;margin:0}
+.room .meta{font-size:13px;color:var(--muted)}
+.room .rate{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+.room .rate b{font-size:1.15rem;color:var(--em)}
+.room .rate span{font-size:12.5px;color:var(--muted)}
+.room .acts{display:flex;gap:10px;margin-top:6px}
+.room .acts .btn{padding:12px 16px;font-size:11.5px;flex:1}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--line)}
+.split .txt{padding:56px 52px;background:#fff}
+.split .txt h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.3rem);margin:0 0 18px}
+.split .txt p{color:#3d4a47;line-height:1.7;font-size:15.5px;margin:0 0 26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:0 0 30px}
+.facts div{font-size:14px;color:#3d4a47;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}
+.facts b{color:var(--em);font-weight:600}
+.split .ph{min-height:420px}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.amen div{background:#fff;padding:34px 26px}
+.amen .ico{font-size:22px;color:var(--gold);margin-bottom:14px}
+.amen h4{margin:0 0 8px;font-size:14.5px;letter-spacing:.02em}
+.amen p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.reviews{background:var(--em);color:#eef4f2}
+.reviews .wrap{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
+.score{text-align:center;border-right:1px solid rgba(255,255,255,.18);padding-right:60px}
+.score b{display:block;font-family:var(--serif);font-size:4.4rem;line-height:1;color:#fff}
+.score span{font-size:13px;color:#c8d8d5}
+.reviews h2{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:0 0 12px;color:#fff}
+.reviews p{color:#cfdcda;line-height:1.7;font-size:15px;margin:0 0 20px;max-width:60ch}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-size:15.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-weight:400;font-size:19px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.cta{background:var(--cream);text-align:center}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3vw,2.6rem);margin:0 0 14px}
+.cta p{color:#4a5754;margin:0 auto 30px;max-width:52ch;line-height:1.7}
+.cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer.site{background:var(--dark);color:#c9d6d3;padding:70px 0 34px;font-size:14px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site h5{color:#fff;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+footer.site a:hover{color:var(--gold)}
+footer.site p{margin:0 0 10px;line-height:1.7;color:#b7c6c3}
+footer.site .base{display:flex;justify-content:space-between;gap:20px;padding-top:26px;font-size:12.5px;color:#93a5a2;flex-wrap:wrap}
+@media (max-width:1024px){
+  .rooms{grid-template-columns:1fr 1fr}
+  .amen{grid-template-columns:1fr 1fr}
+  .booking form{grid-template-columns:1fr 1fr;}
+  .booking .go{grid-column:1/-1}
+  .booking .go button{height:56px}
+  .split{grid-template-columns:1fr}
+  .reviews .wrap{grid-template-columns:1fr;gap:30px}
+  .score{border-right:0;padding-right:0;text-align:left}
+  .faq{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+}
+@media (max-width:640px){
+  .utility .right{display:none}
+  .rooms{grid-template-columns:1fr}
+  .amen{grid-template-columns:1fr}
+  .booking form{grid-template-columns:1fr}
+  .field{border-right:0;border-bottom:1px solid var(--line)}
+  section{padding:56px 0}
+  .split .txt{padding:34px 26px}
+  .head-right .tel{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="utility"><div class="wrap">
+  <span>Malibo Road, Bazaar · Fort Portal, Uganda</span>
+  <span class="right"><a href="tel:+256778472498">+256 778 472 498</a><span>Best rate when you book direct</span></span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="#"><img src="../assets/images/logo.png" alt="Relie Motel"></a>
+  <nav class="main">
+    <a href="#rooms">Rooms</a><a href="#">Dining</a><a href="#">Groups</a><a href="#">Explore</a><a href="#">Gallery</a><a href="#">Contact</a>
+  </nav>
+  <div class="head-right">
+    <a class="tel" href="tel:+256778472498">☏ +256 778 472 498</a>
+    <a class="btn btn-gold" href="#book">Book now</a>
+  </div>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img class="bg" src="../assets/images/relie-aerial-wide.webp" alt="Relie Motel, Fort Portal">
+  <div class="veil"></div>
+  <div class="inner"><div class="wrap">
+    <div class="eyebrow">Fort Portal · Western Uganda</div>
+    <h1>A quiet stay in the heart of Fort Portal</h1>
+    <p class="lede">26 rooms, a restaurant and bar, conference space and secure parking, 13 km from Kibale National Park.</p>
+    <div class="booking" id="book"><form>
+      <div class="field"><label>Check in</label><input type="date" value="2026-12-22"></div>
+      <div class="field"><label>Check out</label><input type="date" value="2026-12-24"></div>
+      <div class="field"><label>Guests</label><select><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>3 adults</option></select></div>
+      <div class="field"><label>Rooms</label><select><option selected>1 room</option><option>2 rooms</option><option>3 rooms</option></select></div>
+      <div class="go"><button type="button">Check availability</button></div>
+    </form></div>
+  </div></div>
+</section>
+
+<div class="trust"><div class="wrap">
+  <span><span class="stars">★★★★☆</span> <b>3.8</b> from 290 Google reviews</span>
+  <span>✓ Free parking</span><span>✓ Free Wi-Fi</span><span>✓ 24-hour front desk</span><span>✓ Breakfast served</span>
+</div></div>
+
+<section id="rooms"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="kicker">Rooms &amp; rates</div><h2>Choose your room</h2></div>
+    <p>All rooms include a private bathroom, flat-screen TV, work desk and free Wi-Fi. Rates are per room per night, breakfast available.</p>
+  </div>
+  <div class="rooms">
+    <article class="room">
+      <div class="ph"><img src="../assets/images/relie-bed-overhead.webp" alt="Standard Double Room"></div>
+      <div class="body">
+        <h3>Standard Double</h3>
+        <p class="meta">1 double bed · 2 guests · 18 m²</p>
+        <div class="rate"><b>UGX 70,000</b><span>per night</span></div>
+        <div class="acts"><a class="btn btn-ghost" href="#">View room</a><a class="btn btn-gold" href="#">Book</a></div>
+      </div>
+    </article>
+    <article class="room">
+      <div class="ph"><img src="../assets/images/relie-corridor.webp" alt="Standard Twin Room"></div>
+      <div class="body">
+        <h3>Standard Twin</h3>
+        <p class="meta">2 single beds · 2 guests · 20 m²</p>
+        <div class="rate"><b>UGX 70,000</b><span>per night</span></div>
+        <div class="acts"><a class="btn btn-ghost" href="#">View room</a><a class="btn btn-gold" href="#">Book</a></div>
+      </div>
+    </article>
+    <article class="room">
+      <div class="ph"><img src="../assets/images/relie-balconies-close.webp" alt="Deluxe Double Room"></div>
+      <div class="body">
+        <h3>Deluxe Double</h3>
+        <p class="meta">1 large double bed · 2 guests · balcony</p>
+        <div class="rate"><b>UGX 150,000</b><span>per night</span></div>
+        <div class="acts"><a class="btn btn-ghost" href="#">View room</a><a class="btn btn-gold" href="#">Book</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="split">
+  <div class="txt">
+    <div class="kicker">Location</div>
+    <h2>Walk to town, drive to the parks</h2>
+    <p>We sit on Malibo Road in the Bazaar, a short walk from the market and the Lugard Monument, with the crater lakes and Kibale a short drive away.</p>
+    <div class="facts">
+      <div><span>Fort Portal town centre</span><b>1.2 km</b></div>
+      <div><span>Lugard Monument</span><b>15 min walk</b></div>
+      <div><span>Kibale National Park</span><b>13 km</b></div>
+      <div><span>Crater lakes</span><b>20 km</b></div>
+    </div>
+    <a class="btn btn-ghost" href="#">Get directions</a>
+  </div>
+  <div class="ph"><img src="../assets/images/relie-aerial-courtyard.webp" alt="Aerial view of Relie Motel"></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">At the motel</div><h2>Everything on site</h2></div></div>
+  <div class="amen">
+    <div><div class="ico">🍽</div><h4>Restaurant &amp; bar</h4><p>Local and continental dishes, cold drinks, terrace seating.</p></div>
+    <div><div class="ico">🏛</div><h4>Conference hall</h4><p>Meetings, trainings and small events with catering.</p></div>
+    <div><div class="ico">🅿</div><h4>Secure parking</h4><p>Free private parking inside the compound, staffed 24 hours.</p></div>
+    <div><div class="ico">📶</div><h4>Free Wi-Fi</h4><p>Fibre connection in rooms and common areas.</p></div>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="score"><b>3.8</b><span>290 Google reviews</span></div>
+  <div>
+    <h2>Guests describe us as clean, quiet and good value</h2>
+    <p>Our rating comes from real guests on Google, where you can read every review before you book. We reply to each one.</p>
+    <a class="btn btn-gold" href="#">Read the reviews on Google</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Good to know</div><h2>Before you arrive</h2></div></div>
+  <div class="faq">
+    <details open><summary>What time is check-in and check-out?</summary><p>Check-in from 2:00 pm, check-out by 10:00 am. Early check-in can be arranged by phone.</p></details>
+    <details><summary>How do I pay?</summary><p>Cash, MTN Mobile Money and Airtel Money are all accepted at reception.</p></details>
+    <details><summary>Is parking free?</summary><p>Yes. Private parking inside the compound is free for guests and staffed around the clock.</p></details>
+    <details><summary>Do you have breakfast?</summary><p>Breakfast is served daily and can be included with your room when you book direct.</p></details>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Book direct and keep the commission</h2>
+  <p>Booking sites take a cut of every night. Message us directly and that money stays with the motel, and with the people who work here.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="#">Check availability</a>
+    <a class="btn btn-ghost" href="#">WhatsApp us</a>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <img src="../assets/images/logo.png" alt="Relie Motel" style="height:46px;margin-bottom:18px;filter:brightness(0) invert(1)">
+      <p>Malibo Road, Bazaar<br>Fort Portal, Kabarole, Uganda</p>
+      <p>+256 778 472 498<br>+256 775 193 137</p>
+    </div>
+    <div><h5>Stay</h5><p><a href="#">Rooms &amp; rates</a></p><p><a href="#">Book online</a></p><p><a href="#">Groups</a></p><p><a href="#">Packages</a></p></div>
+    <div><h5>Explore</h5><p><a href="#">Dining</a></p><p><a href="#">Grounds</a></p><p><a href="#">Gallery</a></p><p><a href="#">Things to do</a></p></div>
+    <div><h5>Information</h5><p><a href="#">Contact</a></p><p><a href="#">House rules</a></p><p><a href="#">Privacy</a></p><p><a href="#">Accessibility</a></p></div>
+  </div>
+  <div class="base"><span>© 2026 Relie Motel, Fort Portal</span><span>Site by DeryCode</span></div>
+</div></footer>
+
+</body>
+</html>
