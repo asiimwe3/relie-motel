@@ -170,9 +170,18 @@
         source: options.source || 'pos',
         status: 'confirmed',
         paid: false,
+        amountPaid: Math.max(0, Number(data.amountPaid) || 0),
+        paymentMethod: String(data.paymentMethod || ''),
+        payments: [],
         createdAt: new Date().toISOString(),
         synced: false
       };
+      if (booking.amountPaid > booking.totalUgx) booking.amountPaid = booking.totalUgx;
+      if (booking.amountPaid > 0) booking.payments.push({ at: booking.createdAt, amount: booking.amountPaid, method: booking.paymentMethod || 'cash' });
+      booking.paymentStatus = booking.amountPaid >= booking.totalUgx ? 'paid' : (booking.amountPaid > 0 ? 'partial' : 'unpaid');
+      if (booking.roomNo && !roomFree(booking.roomNo, booking.checkIn, booking.checkOut, list)) {
+        return { ok: false, errors: ['Room ' + booking.roomNo + ' is already taken for those dates.'] };
+      }
       list.push(booking);
       save(list);
       if (sync && booking.source === 'web' && typeof fetch === 'function') {
@@ -309,6 +318,137 @@
       write(SETTINGS, { rooms: rooms });
     }
 
+    /* ---------- rooms, payments and reporting ---------- */
+
+    function roomNumbers(rt) {
+      if (rt.numbers && rt.numbers.length) return rt.numbers.slice();
+      var out = [], base = ({SD: 100, ST: 200, DD: 300})[rt.code] || 100;
+      for (var i = 1; i <= rt.count; i++) out.push(String(base + i));
+      return out;
+    }
+
+    function allRooms() {
+      var out = [];
+      for (var i = 0; i < rooms.length; i++) {
+        var nums = roomNumbers(rooms[i]);
+        for (var j = 0; j < nums.length; j++) {
+          out.push({ no: nums[j], code: rooms[i].code, name: rooms[i].name, rate: rooms[i].rate });
+        }
+      }
+      return out;
+    }
+
+    function roomFree(no, from, to, list) {
+      list = list || bookings();
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (b.status === 'cancelled') continue;
+        if (String(b.roomNo) !== String(no)) continue;
+        if (overlaps(b, from, to)) return false;
+      }
+      return true;
+    }
+
+    function roomPlan(from, to) {
+      var list = bookings(), out = [];
+      for (var i = 0; i < rooms.length; i++) {
+        var rt = rooms[i], nums = roomNumbers(rt);
+        for (var j = 0; j < nums.length; j++) {
+          out.push({ no: nums[j], code: rt.code, name: rt.name, rate: rt.rate, free: roomFree(nums[j], from, to, list) });
+        }
+      }
+      return out;
+    }
+
+    function paidOf(b) {
+      if (typeof b.amountPaid === 'number') return b.amountPaid;
+      var sum = 0;
+      if (b.payments) for (var i = 0; i < b.payments.length; i++) sum += Number(b.payments[i].amount) || 0;
+      return sum;
+    }
+    function balanceOf(b) { return Math.max(0, (Number(b.totalUgx) || 0) - paidOf(b)); }
+    function paymentStatusOf(b) {
+      var paid = paidOf(b);
+      if (paid >= (Number(b.totalUgx) || 0)) return 'paid';
+      return paid > 0 ? 'partial' : 'unpaid';
+    }
+
+    function recordPayment(ref, amount, method, note) {
+      var list = bookings(), b = null, i;
+      for (i = 0; i < list.length; i++) if (list[i].ref === ref) b = list[i];
+      if (!b) return { ok: false, errors: ['Booking not found.'] };
+      amount = Number(amount);
+      if (!(amount > 0)) return { ok: false, errors: ['Enter an amount greater than zero.'] };
+      if (amount > balanceOf(b)) amount = balanceOf(b);
+      if (!b.payments) b.payments = [];
+      b.payments.push({ at: new Date().toISOString(), amount: amount, method: method || 'cash', note: String(note || '') });
+      var total = 0;
+      for (i = 0; i < b.payments.length; i++) total += Number(b.payments[i].amount) || 0;
+      b.amountPaid = total;
+      b.paymentMethod = method || b.paymentMethod || 'cash';
+      b.paymentStatus = paymentStatusOf(b);
+      save(list);
+      return { ok: true, booking: b };
+    }
+
+    function paymentsByMethod(from, to) {
+      var out = { cash: 0, momo: 0, bank: 0, other: 0 };
+      var list = bookings();
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (!b.payments) continue;
+        for (var j = 0; j < b.payments.length; j++) {
+          var p = b.payments[j], day = dayStr(new Date(p.at));
+          if (from && day < from) continue;
+          if (to && day > to) continue;
+          var k = (p.method || 'cash').toLowerCase();
+          if (!(k in out)) k = 'other';
+          out[k] += Number(p.amount) || 0;
+        }
+      }
+      return out;
+    }
+
+    function dashboard(day) {
+      day = day || today();
+      var list = bookings(), active = [], i, arr = 0, dep = 0, occ = 0, rev = 0, made = 0;
+      for (i = 0; i < list.length; i++) if (list[i].status !== 'cancelled') active.push(list[i]);
+      for (i = 0; i < active.length; i++) {
+        var b = active[i];
+        if (b.checkIn === day) arr++;
+        if (b.checkOut === day) dep++;
+        if (b.checkIn <= day && b.checkOut > day) occ++;
+        if (dayStr(new Date(b.createdAt)) === day) { made++; rev += Number(b.totalUgx) || 0; }
+      }
+      var total = capacity();
+      return {
+        day: day, arrivals: arr, departures: dep, occupied: occ,
+        available: Math.max(0, total - occ), capacity: total,
+        todaysBookings: made, revenue: rev, collected: paymentsByMethod(day, day)
+      };
+    }
+
+    function reports(from, to) {
+      var list = bookings(), sold = 0, revenue = 0, cancelled = 0, byType = {}, i;
+      for (i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (b.status === 'cancelled') { cancelled++; continue; }
+        if (b.checkIn > to || b.checkOut <= from) continue;
+        sold += b.nights || nights(b.checkIn, b.checkOut);
+        revenue += Number(b.totalUgx) || 0;
+        var k = b.roomName || b.roomType;
+        byType[k] = (byType[k] || 0) + 1;
+      }
+      var days = Math.max(1, nights(from, to));
+      return {
+        from: from, to: to, days: days, roomNights: sold, revenue: revenue,
+        cancelled: cancelled, byType: byType,
+        occupancy: Math.round((sold / (capacity() * days)) * 100),
+        payments: paymentsByMethod(from, to)
+      };
+    }
+
+
     return {
       rooms: function () { return rooms.slice(); },
       setRooms: setRooms,
@@ -337,7 +477,17 @@
       today: today,
       addDays: addDays,
       validate: validate,
-      markSynced: markSynced
+      markSynced: markSynced,
+      allRooms: allRooms,
+      roomPlan: roomPlan,
+      roomFree: roomFree,
+      paidOf: paidOf,
+      balanceOf: balanceOf,
+      paymentStatusOf: paymentStatusOf,
+      recordPayment: recordPayment,
+      paymentsByMethod: paymentsByMethod,
+      dashboard: dashboard,
+      reports: reports
     };
   }
 
