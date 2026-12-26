@@ -17,7 +17,7 @@ body.home-v3 .topbar .logo{font-family:"Playfair Display",serif;letter-spacing:.
 body.home-v3 .topbar .main a{font-size:13px}
 body.home-v3 .topbar .main a.bk{background:var(--forest);color:#fff;border-radius:999px;padding:10px 18px}
 body.home-v3 .v3-hero{position:relative;color:#fff;isolation:isolate}
-body.home-v3 .v3-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(11,42,47,.86) 0%,rgba(11,42,47,.55) 48%,rgba(11,42,47,.20) 100%),url(../images/relie-aerial-courtyard.webp) center 55%/cover no-repeat}
+body.home-v3 .v3-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(11,42,47,.86) 0%,rgba(11,42,47,.55) 48%,rgba(11,42,47,.20) 100%)}
 body.home-v3 .v3-hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 76px}
 body.home-v3 .v3-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E4C48C;margin:0 0 16px}
 body.home-v3 .v3-eyebrow.dark{color:var(--gold)}
@@ -81,3 +81,11 @@ body.home-v3 .v3-map{border:0;border-radius:16px;width:100%;min-height:320px;dis
   body.home-v3 .topbar{position:static}
   body.home-v3 .topbar .main{display:flex;flex-wrap:wrap;gap:8px 14px}
 }
+
+/* the hero carries the same photographs, in the same order, as the old page */
+body.home-v3 .v3-slides{position:absolute;inset:0;z-index:0;overflow:hidden}
+body.home-v3 .v3-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.2s ease}
+body.home-v3 .v3-slide.on{opacity:1}
+body.home-v3 .v3-hero:before{z-index:1}
+body.home-v3 .v3-hero-in{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){body.home-v3 .v3-slide{transition:none}}

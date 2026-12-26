@@ -329,6 +329,14 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
 
 <main id="main">
 <section class="v3-hero">
+  <div class="v3-slides" aria-hidden="true">
+    <img class="v3-slide on" src="assets/images/relie-hero-balconies.webp" alt="Curved balconies at Relie Motel" fetchpriority="high">
+    <img class="v3-slide " src="assets/images/relie-aerial-night.webp" alt="Relie Motel lit up at night" loading="lazy">
+    <img class="v3-slide " src="assets/images/relie-aerial-entrance.webp" alt="The entrance to Relie Motel" loading="lazy">
+    <img class="v3-slide " src="assets/images/relie-aerial-courtyard-900.webp" alt="The courtyard at Relie Motel" loading="lazy">
+    <img class="v3-slide " src="assets/images/relie-massage.webp" alt="The massage room at Relie Motel" loading="lazy">
+  </div>
+
   <div class="v3-wrap v3-hero-in">
     <div>
       <p class="v3-eyebrow">Fort Portal, Uganda</p>
@@ -424,7 +432,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
 <section class="v3-sec">
   <div class="v3-wrap v3-split">
     <div class="v3-stack">
-      <img src="assets/images/relie-balconies-close.webp" alt="Curved balconies at Relie Motel" width="800" height="550" loading="lazy">
+      <img src="assets/images/relie-aerial-neighborhood.webp" alt="Relie Motel within central Fort Portal" width="800" height="550" loading="lazy">
       <img src="assets/images/relie-aerial-courtyard.webp" alt="The courtyard at Relie Motel" width="800" height="350" loading="lazy">
     </div>
     <div>
@@ -446,7 +454,7 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
     <div class="v3-places">
       <a class="v3-place" href="explore"><img src="assets/images/places/kibale.webp" alt="Kibale National Park" loading="lazy"><span>Kibale National Park</span></a>
       <a class="v3-place" href="explore"><img src="assets/images/places/crater.webp" alt="Crater lakes near Fort Portal" loading="lazy"><span>Crater lakes</span></a>
-      <a class="v3-place" href="explore"><img src="assets/images/places/palace.webp" alt="Tooro Kingdom palace" loading="lazy"><span>Tooro Kingdom palace</span></a>
+      <a class="v3-place" href="explore"><img src="assets/images/relie-tooro-palace.webp" alt="Tooro Kingdom palace" loading="lazy"><span>Tooro Kingdom palace</span></a>
       <a class="v3-place" href="explore"><img src="assets/images/places/semuliki.webp" alt="Semuliki hot springs" loading="lazy"><span>Semuliki hot springs</span></a>
     </div>
   </div>
@@ -536,5 +544,6 @@ html[dir=rtl] .rl-panel{left:auto;right:0}
   if(co){co.min=iso(a); if(!co.value)co.value=iso(b);}
 })();
 </script>
+<script>(function(){var s=document.querySelectorAll(".v3-slide");if(s.length<2)return;var i=0;setInterval(function(){s[i].classList.remove("on");i=(i+1)%s.length;s[i].classList.add("on")},6500)})();</script>
 </body>
 </html>
